@@ -93,7 +93,7 @@ public class ReleaseCatalogTests
         while (dir is not null && !File.Exists(Path.Combine(dir, "catalog", "releases.json"))) dir = Path.GetDirectoryName(dir);
         Assert.NotNull(dir);
         var catalog = ReleaseCatalog.Load(Path.Combine(dir, "catalog", "releases.json"));
-        Assert.Equal((50, 14, 6), (catalog.Select(Products.Engage).Count, catalog.Select(Products.Forms).Count, catalog.Select(Products.Commerce).Count));
+        Assert.Equal((58, 15, 8), (catalog.Select(Products.Engage).Count, catalog.Select(Products.Forms).Count, catalog.Select(Products.Commerce).Count));
     }
 }
 

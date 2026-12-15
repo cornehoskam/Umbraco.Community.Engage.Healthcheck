@@ -42,7 +42,8 @@ public static class HostRunner
         }
 
         var output = Path.Combine(Path.GetTempPath(), "engage-healthcheck-hosts", name);
-        var exit = await RunToEndAsync("dotnet", [.. args, "-o", output], ct);
+        // Built from the host's own folder, so a global.json there picks the SDK (Host.V19 needs the .NET 11 SDK).
+        var exit = await RunToEndAsync("dotnet", [.. args, "-o", output], ct, Path.GetFullPath(spec.HostProject));
         if (exit != 0) throw new InvalidOperationException($"Building {spec.HostProject} ({name}) failed (exit {exit}).");
         return Path.Combine(output, Path.GetFileName(spec.HostProject) + ".dll");
     }
@@ -92,9 +93,9 @@ public static class HostRunner
         return port;
     }
 
-    private static async Task<int> RunToEndAsync(string file, string[] args, CancellationToken ct)
+    private static async Task<int> RunToEndAsync(string file, string[] args, CancellationToken ct, string workingDirectory)
     {
-        using var p = Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = false })!;
+        using var p = Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = false, WorkingDirectory = workingDirectory })!;
         await p.WaitForExitAsync(ct);
         return p.ExitCode;
     }

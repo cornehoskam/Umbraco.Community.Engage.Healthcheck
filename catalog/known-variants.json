@@ -33,6 +33,51 @@
     },
     {
       "product": "Engage",
+      "versions": ["13.8.2"],
+      "assumption": "complete = fresh",
+      "holds": false,
+      "stored": "complete",
+      "installedFrom": "13.7.5",
+      "differences": 33,
+      "kinds": { "IndexMissing": 29, "ColumnDefaultDifferent": 4 },
+      "reason": "Upgraded from 13.7.5, then EnsureDataConsistency.sql and CompleteAlignSchema.sql: status Complete, but 33 differences from the fresh install. 29 IX_<table>_key nonclustered indexes that a fresh install has are absent (the tables keep UQ_<table>_key), and 4 bit defaults read ('False') where a fresh install has ((0)).",
+      "sources": [
+        "manifests/engage/13.8.2.fresh.json (fresh install of the 13.8.2 package)",
+        "manifests/engage/13.8.2.complete.json (upgrade to 13.8.2, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
+      ]
+    },
+    {
+      "product": "Engage",
+      "versions": ["13.8.3"],
+      "assumption": "complete = fresh",
+      "holds": false,
+      "stored": "complete",
+      "installedFrom": "13.7.5",
+      "differences": 33,
+      "kinds": { "IndexMissing": 29, "ColumnDefaultDifferent": 4 },
+      "reason": "Upgraded from 13.7.5, then EnsureDataConsistency.sql and CompleteAlignSchema.sql: status Complete, but 33 differences from the fresh install. 29 IX_<table>_key nonclustered indexes that a fresh install has are absent (the tables keep UQ_<table>_key), and 4 bit defaults read ('False') where a fresh install has ((0)).",
+      "sources": [
+        "manifests/engage/13.8.3.fresh.json (fresh install of the 13.8.3 package)",
+        "manifests/engage/13.8.3.complete.json (upgrade to 13.8.3, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
+      ]
+    },
+    {
+      "product": "Engage",
+      "versions": ["13.8.4"],
+      "assumption": "complete = fresh",
+      "holds": false,
+      "stored": "complete",
+      "installedFrom": "13.7.5",
+      "differences": 33,
+      "kinds": { "IndexMissing": 29, "ColumnDefaultDifferent": 4 },
+      "reason": "Upgraded from 13.7.5, then EnsureDataConsistency.sql and CompleteAlignSchema.sql: status Complete, but 33 differences from the fresh install. 29 IX_<table>_key nonclustered indexes that a fresh install has are absent (the tables keep UQ_<table>_key), and 4 bit defaults read ('False') where a fresh install has ((0)).",
+      "sources": [
+        "manifests/engage/13.8.4.fresh.json (fresh install of the 13.8.4 package)",
+        "manifests/engage/13.8.4.complete.json (upgrade to 13.8.4, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
+      ]
+    },
+    {
+      "product": "Engage",
       "versions": ["16.3.0"],
       "assumption": "complete = fresh",
       "holds": false,
@@ -228,6 +273,36 @@
     },
     {
       "product": "Engage",
+      "versions": ["17.6.0"],
+      "assumption": "complete = fresh",
+      "holds": false,
+      "stored": "complete",
+      "installedFrom": "17.1.1",
+      "differences": 32,
+      "kinds": { "IndexMissing": 29, "ColumnDefaultDifferent": 3 },
+      "reason": "Upgraded from 17.1.1, then EnsureDataConsistency.sql and CompleteAlignSchema.sql: status Complete, but 32 differences from the fresh install. 29 IX_<table>_key nonclustered indexes that a fresh install has are absent (the tables keep UQ_<table>_key), and 3 bit defaults read ('False') where a fresh install has ((0)).",
+      "sources": [
+        "manifests/engage/17.6.0.fresh.json (fresh install of the 17.6.0 package)",
+        "manifests/engage/17.6.0.complete.json (upgrade to 17.6.0, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
+      ]
+    },
+    {
+      "product": "Engage",
+      "versions": ["17.6.1"],
+      "assumption": "complete = fresh",
+      "holds": true,
+      "stored": "complete",
+      "installedFrom": "17.1.1",
+      "differences": 0,
+      "kinds": {},
+      "reason": "Upgraded from 17.1.1, then EnsureDataConsistency.sql and CompleteAlignSchema.sql: status Complete and no differences from the fresh install (verify --version 17.6.1 passes). The stored complete manifest equals the fresh one, so detection cannot tell the two apart and names the fresh variant.",
+      "sources": [
+        "manifests/engage/17.6.1.fresh.json (fresh install of the 17.6.1 package)",
+        "manifests/engage/17.6.1.complete.json (upgrade to 17.6.1, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
+      ]
+    },
+    {
+      "product": "Engage",
       "versions": ["18.1.0"],
       "assumption": "complete = fresh",
       "holds": false,
@@ -254,6 +329,51 @@
       "sources": [
         "manifests/engage/18.2.0.fresh.json (fresh install of the 18.2.0 package)",
         "manifests/engage/18.2.0.complete.json (upgrade to 18.2.0, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
+      ]
+    },
+    {
+      "product": "Engage",
+      "versions": ["18.3.0"],
+      "assumption": "complete = fresh",
+      "holds": false,
+      "stored": "complete",
+      "installedFrom": "17.1.1",
+      "differences": 32,
+      "kinds": { "IndexMissing": 29, "ColumnDefaultDifferent": 3 },
+      "reason": "Upgraded from 17.1.1, then EnsureDataConsistency.sql and CompleteAlignSchema.sql: status Complete, but 32 differences from the fresh install. 29 IX_<table>_key nonclustered indexes that a fresh install has are absent (the tables keep UQ_<table>_key), and 3 bit defaults read ('False') where a fresh install has ((0)).",
+      "sources": [
+        "manifests/engage/18.3.0.fresh.json (fresh install of the 18.3.0 package)",
+        "manifests/engage/18.3.0.complete.json (upgrade to 18.3.0, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
+      ]
+    },
+    {
+      "product": "Engage",
+      "versions": ["18.3.1"],
+      "assumption": "complete = fresh",
+      "holds": true,
+      "stored": "complete",
+      "installedFrom": "17.1.1",
+      "differences": 0,
+      "kinds": {},
+      "reason": "Upgraded from 17.1.1, then EnsureDataConsistency.sql and CompleteAlignSchema.sql: status Complete and no differences from the fresh install (verify --version 18.3.1 passes). The stored complete manifest equals the fresh one, so detection cannot tell the two apart and names the fresh variant.",
+      "sources": [
+        "manifests/engage/18.3.1.fresh.json (fresh install of the 18.3.1 package)",
+        "manifests/engage/18.3.1.complete.json (upgrade to 18.3.1, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
+      ]
+    },
+    {
+      "product": "Engage",
+      "versions": ["19.0.0"],
+      "assumption": "complete = fresh",
+      "holds": true,
+      "stored": "complete",
+      "installedFrom": "17.1.1",
+      "differences": 0,
+      "kinds": {},
+      "reason": "Upgraded from 17.1.1, then EnsureDataConsistency.sql and CompleteAlignSchema.sql: status Complete and no differences from the fresh install (verify --version 19.0.0 passes). The stored complete manifest equals the fresh one, so detection cannot tell the two apart and names the fresh variant.",
+      "sources": [
+        "manifests/engage/19.0.0.fresh.json (fresh install of the 19.0.0 package)",
+        "manifests/engage/19.0.0.complete.json (upgrade to 19.0.0, then EnsureDataConsistency.sql and CompleteAlignSchema.sql)"
       ]
     },
     {

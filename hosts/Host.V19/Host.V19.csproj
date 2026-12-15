@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <EngageVersion Condition="'$(EngageVersion)' == ''">19.0.0</EngageVersion>
+    <!-- The .NET 11 SDK's static asset compression step fails on the CMS 19 backoffice files; the host only needs the database. -->
+    <CompressionEnabled>false</CompressionEnabled>
+    <UmbracoVersion Condition="'$(UmbracoVersion)' == ''">19.0.0</UmbracoVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms" Version="$(UmbracoVersion)" />
+    <PackageReference Include="Umbraco.Engage" Version="$(EngageVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(EngageFormsVersion)' != ''">
+    <PackageReference Include="Umbraco.Engage.Forms" Version="$(EngageFormsVersion)" />
+    <PackageReference Include="Umbraco.Forms" Version="$(UmbracoFormsVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(EngageCommerceVersion)' != ''">
+    <PackageReference Include="Umbraco.Engage.Commerce" Version="$(EngageCommerceVersion)" />
+    <PackageReference Include="Umbraco.Commerce" Version="$(UmbracoCommerceVersion)" />
+  </ItemGroup>
+</Project>

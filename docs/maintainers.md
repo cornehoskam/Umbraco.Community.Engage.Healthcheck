@@ -7,7 +7,7 @@ Everything the tool knows about a release is data: a catalog line plus generated
 Everything the generator uses is public:
 
 - **The Engage, Forms and Commerce packages from nuget.org.** The hosts install them, and `generate-all` checks each manifest's last upgrade step against the migration plan in that release's package. It reads the packages from your NuGet cache (`--nuget` points elsewhere), which the host builds fill.
-- **The alignment scripts.** The complete variant, `generate --variant aligned --verify` and `verify` run `EnsureDataConsistency.sql` and `CompleteAlignSchema.sql`. Download them from the [Engage schema alignment guide](https://docs.umbraco.com/umbraco-engage/upgrading/schema-alignment-guide) for each major you need. Put them in one folder, or in `V13`, `V16`, `V17` and `V18` subfolders, and give it with `--align-scripts <folder>` or set `ENGAGE_ALIGN_SCRIPTS`. A command that needs the scripts stops with a clear message when neither is set.
+- **The alignment scripts.** The complete variant, `generate --variant aligned --verify` and `verify` run `EnsureDataConsistency.sql` and `CompleteAlignSchema.sql`. Download them from the [Engage schema alignment guide](https://docs.umbraco.com/umbraco-engage/upgrading/schema-alignment-guide) for each major you need. Put them in one folder, or in `V13`, `V16`, `V17`, `V18` and `V19` subfolders, and give it with `--align-scripts <folder>` or set `ENGAGE_ALIGN_SCRIPTS`. A command that needs the scripts stops with a clear message when neither is set.
 
 Generator commands (run from the repo root):
 
@@ -37,7 +37,7 @@ dotnet run --project src/Umbraco.Community.Engage.Healthcheck.Generator -- cms-s
 5. Run `cms-states` again after each CMS release, and whenever the host CMS version in the catalog changes. It refuses to write the file when a host's own final CMS upgrade state maps to another major.
 6. Update the snapshot tests that pin the shipped data on purpose:
    - `ReleaseCatalogTests.The_shipped_catalog_has_the_expected_release_counts`: the release counts per product.
-   - `AlignedGeneratorTests.The_real_catalog_has_the_17_aligned_releases_and_none_for_16_2_0_or_18_0_0`: the aligned release count and list.
+   - `AlignedGeneratorTests.The_real_catalog_has_the_25_aligned_releases_and_none_for_16_2_0_or_18_0_0`: the aligned release count and list.
    - `RealManifestGroupsTests`: the expected state groups, when the new release joins or starts a group.
 7. Update the release lists and manifest counts in `docs/supported-versions.md`. `ReadmeCatalogTests` fails until they match the catalog.
 8. For a new Umbraco major: add a host project (`hosts/Host.V<major>`, copied from the newest one, with that major's CMS, Forms and Commerce packages), add it under `hosts` in `catalog/releases.json`, and run `cms-states`.

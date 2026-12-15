@@ -200,7 +200,8 @@ public class KnownVariantsAgainstManifestsTests
                 var complete = store.Find(Products.Engage, version, Variants.Complete);
                 Assert.True(complete is not null, $"no embedded complete manifest for {version}");
                 var differences = Umbraco.Community.Engage.Healthcheck.Core.Comparison.SchemaComparer.Compare(fresh.Schema, complete!.Schema);
-                Assert.True(Umbraco.Community.Engage.Healthcheck.Generator.Verify.KnownVariants.Matches(entry, differences),
+                // An entry that holds (complete = fresh, from 17.6.1, 18.3.1 and 19.0.0) records no differences.
+                Assert.True(entry.Holds ? differences.Count == 0 && entry.Differences == 0 : Umbraco.Community.Engage.Healthcheck.Generator.Verify.KnownVariants.Matches(entry, differences),
                     $"{version}: {differences.Count} differences ({string.Join(", ", differences.GroupBy(d => d.Kind).Select(g => $"{g.Key} {g.Count()}"))}), recorded {entry.Differences}");
             }
         }

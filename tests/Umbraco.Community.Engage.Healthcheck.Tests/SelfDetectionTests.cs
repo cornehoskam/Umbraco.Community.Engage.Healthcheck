@@ -1,5 +1,6 @@
 using Umbraco.Community.Engage.Healthcheck.Core;
 using Umbraco.Community.Engage.Healthcheck.Core.AddOns;
+using Umbraco.Community.Engage.Healthcheck.Core.Comparison;
 using Umbraco.Community.Engage.Healthcheck.Core.Detection;
 using Umbraco.Community.Engage.Healthcheck.Core.Manifests;
 
@@ -39,7 +40,10 @@ public class SelfDetectionTests
         var d = Detector.Detect(Products.Engage, m.Schema, m.LastMigrationStep, EngageGroups, m.SchemaStatus, major);
 
         Assert.True(d.Exact, $"{version} {variant}: {d.Group} ({d.Critical} critical, {d.Warning} warning)");
-        Assert.Equal(variant, d.Group!.Variant, ignoreCase: true);
+        // From 17.6.1, 18.3.1 and 19.0.0 a completed database equals a fresh install: nothing tells them apart, fresh is named.
+        var fresh = Store.Find(Products.Engage, version, Variants.Fresh)!;
+        var expected = Variants.IsComplete(variant) && SchemaComparer.Compare(fresh.Schema, m.Schema).Count == 0 ? Variants.Fresh : variant;
+        Assert.Equal(expected, d.Group!.Variant, ignoreCase: true);
         Assert.Equal(major, d.Group.Major);
         Assert.Contains(version, d.Group.Versions);
         Assert.True(d.RecordMatchesSchema);

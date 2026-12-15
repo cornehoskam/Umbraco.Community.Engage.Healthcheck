@@ -34,7 +34,10 @@ public class RealVariantDetectionTests(ITestOutputHelper output)
             var withCms = Detect(m, major);
             output.WriteLine($"{m.Version} {m.Variant} (CMS {major}): {ConsoleReporter.Describe("Engage", withCms, m.LastMigrationStep)}");
             Assert.True(withCms.Exact, $"{m.Version} {m.Variant}");
-            Assert.Equal(m.Variant, withCms.Variant);
+            // From 17.6.1, 18.3.1 and 19.0.0 a completed database equals a fresh install: nothing tells them apart, fresh is named.
+            var fresh = Store.Find(Products.Engage, m.Version, Variants.Fresh)!;
+            var sameAsFresh = Variants.IsComplete(m.Variant) && Umbraco.Community.Engage.Healthcheck.Core.Comparison.SchemaComparer.Compare(fresh.Schema, m.Schema).Count == 0;
+            Assert.Equal(sameAsFresh ? Variants.Fresh : m.Variant, withCms.Variant, ignoreCase: true);
             Assert.Contains(m.Version, VersionsOf(withCms.Versions!));
             Assert.DoesNotContain(withCms.Alternatives, a => Version.Parse(VersionsOf(a.Version)[0]).Major != major);
 
