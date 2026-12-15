@@ -66,7 +66,7 @@ Some releases leave exactly the same database behind, for example 17.0.0 to 17.0
 
 Since Engage 13.8, 16.3 and 17.2 there is a schema alignment step, and a database can be in one of three shapes: fresh (a clean install), aligned (the automatic part ran, `CompleteAlignSchema.sql` has not) or alignment completed. The tool tells you which one you have. If only some tables are behind, it lists those tables and the versions they do match.
 
-It knows about Engage 13.0.0 up to 18.2.0, Engage Forms and Engage Commerce, 70 releases in total. The full list is in [docs/supported-versions.md](docs/supported-versions.md). Cases where the result needs some explaining, such as databases completed with today's alignment script, are in [docs/known-variants.md](docs/known-variants.md).
+It knows about Engage 13.0.0 up to 19.0.0, Engage Forms and Engage Commerce, 81 releases in total. The full list is in [docs/supported-versions.md](docs/supported-versions.md). Cases where the result needs some explaining, such as databases completed with today's alignment script, are in [docs/known-variants.md](docs/known-variants.md).
 
 ## Building from source
 

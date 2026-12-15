@@ -59,7 +59,7 @@ public class AlignedCatalogTests
             $$"""{ "hosts": { "V17": { "project": "hosts/Host.V17", "umbraco": "17.5.3" } }, "releases": [ { "product": "Engage", "version": "17.1.1", "major": "V17" }, {{release}} ] }""")).Message);
 
     [Fact]
-    public void The_real_catalog_has_the_17_aligned_releases_and_none_for_16_2_0_or_18_0_0()
+    public void The_real_catalog_has_the_25_aligned_releases_and_none_for_16_2_0_or_18_0_0()
     {
         var root = AppContext.BaseDirectory;
         while (!File.Exists(Path.Combine(root, "catalog", "releases.json"))) root = Path.GetDirectoryName(root)!;
@@ -67,13 +67,13 @@ public class AlignedCatalogTests
         var aligned = real.Select(Products.Engage).Where(r => r.AlignFrom is not null).ToList();
 
         // An upgrade to 16.2.0 records no DatabaseSchemaStatus; 18.0.0 refuses an Aligned database.
-        Assert.Equal(17, aligned.Count);
+        Assert.Equal(25, aligned.Count);
         Assert.Equal(
-            ["13.8.0", "13.8.1", "16.3.0", "16.3.1", "16.3.2", "16.3.3", "17.2.0", "17.2.1", "17.2.2", "17.2.3", "17.2.4", "17.3.0", "17.3.1", "17.4.0", "17.5.0", "18.1.0", "18.2.0"],
+            ["13.8.0", "13.8.1", "13.8.2", "13.8.3", "13.8.4", "16.3.0", "16.3.1", "16.3.2", "16.3.3", "17.2.0", "17.2.1", "17.2.2", "17.2.3", "17.2.4", "17.3.0", "17.3.1", "17.4.0", "17.5.0", "17.6.0", "17.6.1", "18.1.0", "18.2.0", "18.3.0", "18.3.1", "19.0.0"],
             aligned.Select(r => r.Version));
         Assert.All(aligned.Where(r => r.Major == "V13"), r => Assert.Equal("13.7.5", r.AlignFrom));
         Assert.All(aligned.Where(r => r.Major == "V16"), r => Assert.Equal("16.1.2", r.AlignFrom));
-        Assert.All(aligned.Where(r => r.Major is "V17" or "V18"), r => Assert.Equal("17.1.1", r.AlignFrom));
+        Assert.All(aligned.Where(r => r.Major is "V17" or "V18" or "V19"), r => Assert.Equal("17.1.1", r.AlignFrom));
     }
 }
 

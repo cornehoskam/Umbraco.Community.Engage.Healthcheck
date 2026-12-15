@@ -2,7 +2,7 @@
   "source": "Braced GUID user strings of Umbraco.Infrastructure.dll (NuGet package umbraco.cms.infrastructure), union over the listed stable versions per major from the local NuGet cache; built by \u0027generate cms-states\u0027.",
   "majors": {
     "13": {
-      "cms": "13.0.0, 13.11.0, 13.13.1, 13.14.0, 13.16.0, 13.16.2",
+      "cms": "13.0.0, 13.11.0, 13.12.0, 13.13.1, 13.14.0, 13.16.0, 13.16.2, 13.16.6",
       "states": [
         "{1187192d-edb5-4619-955d-91d48d738871}",
         "{148714c8-fe0d-4553-b034-439d91468761}",
@@ -103,7 +103,7 @@
       ]
     },
     "17": {
-      "cms": "17.0.0, 17.1.0, 17.2.2, 17.3.0, 17.4.0, 17.4.2, 17.5.0, 17.5.3, 17.6.0, 17.6.1",
+      "cms": "17.0.0, 17.1.0, 17.2.2, 17.3.0, 17.4.0, 17.4.2, 17.5.0, 17.5.3, 17.6.0, 17.6.1, 17.7.1, 17.7.2, 17.8.2, 17.8.3, 17.9.0",
       "states": [
         "{0638e0e0-d914-4aca-8a4b-9551a3aab91f}",
         "{0d82c836-96dd-480d-a924-7964e458bd34}",
@@ -199,7 +199,7 @@
       ]
     },
     "18": {
-      "cms": "18.0.0, 18.1.0, 18.2.1",
+      "cms": "18.0.0, 18.0.2, 18.1.0, 18.2.0, 18.2.1, 18.3.3",
       "states": [
         "{0638e0e0-d914-4aca-8a4b-9551a3aab91f}",
         "{17d5f6ca-ceb8-462a-af86-4b9c3bf91cf1}",
@@ -234,6 +234,68 @@
         "{e51033de-b4f9-45f3-87b3-0e774b2939c2}",
         "{eb1e50b7-cd5e-4b6b-b307-36237dd2c506}",
         "{f1a2b3c4-d5e6-4789-abcd-1234567890ab}"
+      ]
+    },
+    "19": {
+      "cms": "19.0.0, 19.0.1",
+      "states": [
+        "{0638e0e0-d914-4aca-8a4b-9551a3aab91f}",
+        "{06d9fc17-8ea2-4fed-a163-5c7eb0cfd619}",
+        "{17d5f6ca-ceb8-462a-af86-4b9c3bf91cf1}",
+        "{17ea0d28-9fb3-40fe-b274-6d8fc1d0e72a}",
+        "{1847c7ff-b021-44eb-beb0-a77a4376a6f2}",
+        "{1c38d589-26bb-4a46-9abe-e4a0df548a87}",
+        "{1ce2e78b-e736-45d8-97a2-ce3ef2f31bcd}",
+        "{1dc39dc7-a88a-4912-8e60-4fd36246e8d1}",
+        "{263075bf-f18a-480d-92b4-4947d2eab772}",
+        "{2b8f0c41-9d57-4e63-b1a9-7f4e52d6c08b}",
+        "{2d8f1b6e-4c3a-4e7d-9a1b-5f0c7e2d8a93}",
+        "{31c0d92a-49dd-47ec-b2a7-932a58ff224e}",
+        "{3a1a8047-74ae-491a-b2c4-0bae4a1289ec}",
+        "{3f9b6a1c-7d84-4e2b-9c15-6a2e8f3d5b47}",
+        "{4e0b7d51-6c89-4a3f-b1d2-7f5a9e30c48b}",
+        "{550ad0e5-2aaa-4d51-bae1-7accb4822f21}",
+        "{5b9d3e71-c4a2-4f86-b0e5-7a1c2d8f4963}",
+        "{6748cb56-cc16-49f0-ba91-b8ece31bf456}",
+        "{6a7d3b80-8b64-4e41-a7c0-02ec39336e97}",
+        "{6f1a9c3d-2b4e-4f7a-8c1d-9e3f5a7b2c60}",
+        "{6fe4656e-8b8d-452f-ae2a-438a615b61bc}",
+        "{7208b20d-6bfc-472e-9374-85eea817b27d}",
+        "{72894bca-9fad-4cc3-b0d0-d6cda2ffa636}",
+        "{72970b86-59d8-403c-b322-fff43f9db199}",
+        "{74332c49-b279-4945-8943-f8f00b1f5949}",
+        "{8a5c1b2e-4f6d-4e1a-9c3b-d2e7f0a16c54}",
+        "{8b2c830a-4ffb-4433-8337-8649b0bf52c8}",
+        "{95ff082d-6555-45c5-8b0d-112cb150060b}",
+        "{97463afc-d1ab-4d31-9001-2061dbede25d}",
+        "{9dbdb5cd-8679-4bb0-bf83-e8d508073ce0}",
+        "{a1b3f5d6-4c8b-4e7a-9f8c-1d2b3e4f5a6b}",
+        "{a21c6f84-3b5d-4e92-8c07-1d4f6b8a5e30}",
+        "{a7b8c9d0-e1f2-4a5b-8c7d-9e0f1a2b3c4d}",
+        "{ae533af6-4611-4e25-aa4d-89aefa468e79}",
+        "{b1e4a7c2-3f5d-4a98-9c1e-0d2f6b7a81c4}",
+        "{b2c4e7a8-9f31-4d56-8e7b-c1a2f3d4e5f6}",
+        "{b2f4a1c3-8d5e-4f6a-9b7c-3e1d2a4f5b6c}",
+        "{b7e3d2a1-6c4f-4a8e-9d2b-3f1c5e7a9b04}",
+        "{b84a1e90-9f3c-4c1f-9e51-3a2d7c4f8b16}",
+        "{b8c9d0e1-f2a3-4b5c-8d7e-9f0a1b2c3d4e}",
+        "{be5ca411-e12d-4455-a59e-f12a669e5363}",
+        "{c2f5b8d3-4a6e-4ba9-8d2f-1e3a7c8b92d5}",
+        "{d00bb11a-ddf8-47c4-b58e-150c123bb3bb}",
+        "{d3a6c9e4-5b7f-4cba-9e30-2f4b8d9ca3e6}",
+        "{d4e5f6a7-b8c9-4d0e-a1f2-3b4c5d6e7f80}",
+        "{d54ee168-c19d-48d8-9006-c7e719ad61fe}",
+        "{d5f54dd5-a01e-4cb9-a34d-d078ba571c17}",
+        "{d7e8f9a0-b1c2-4d3e-a5f6-7890abcdef12}",
+        "{e432b49f-76a3-473b-b254-eb54faa125fd}",
+        "{e4a7c2d1-5f38-4b96-a1d3-8e2f6c9b0a74}",
+        "{e4b7daf5-6c80-4dcb-8f41-3a5c9eadb4f7}",
+        "{e51033de-b4f9-45f3-87b3-0e774b2939c2}",
+        "{e973cb74-26bc-4092-aa46-01fe48301e29}",
+        "{eb1e50b7-cd5e-4b6b-b307-36237dd2c506}",
+        "{f1a2b3c4-d5e6-4789-abcd-1234567890ab}",
+        "{f5c8eb06-7d91-4edc-9052-4b6dafbec508}",
+        "{fb1256c8-fa43-46b0-903d-e3ffe3c19824}"
       ]
     }
   }

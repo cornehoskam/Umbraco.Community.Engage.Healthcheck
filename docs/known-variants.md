@@ -6,6 +6,8 @@ Most databases match one release exactly. These are the cases where the result n
 
 Running `CompleteAlignSchema.sql` leaves 29 `IX_<table>_key` indexes missing that a fresh install has, and some bit defaults stay `('False')` where a fresh install has `((0))`. That is why a separate *completed* variant exists. These differences are warnings only.
 
+From 17.6.1, 18.3.1 and 19.0.0 this no longer applies: a completed database of those releases is identical to a fresh install.
+
 ## 17.2.3 and 17.2.4 upgraded from 17.2.2 or older
 
 A 17.2.3 or 17.2.4 database upgraded from 17.2.2 or older keeps `contentTypeId` nullable on `umbracoEngageAnalyticsUmbracoPageVariant`, while a fresh 17.2.3 or 17.2.4 creates it NOT NULL. Such a database is reported as between 17.2.0 and 17.2.2, with a note that the upgrade record allows up to 17.2.4.

@@ -27,11 +27,11 @@ public class RealManifestGroupsTests(ITestOutputHelper output)
         Assert.Equal(
             [
                 "between 17.0.0 and 17.0.3", "17.0.4", "between 17.1.0 and 17.1.1", "between 17.2.0 and 17.2.2",
-                "between 17.2.3 and 17.2.4", "between 17.3.0 and 17.3.1", "17.4.0", "17.5.0",
+                "between 17.2.3 and 17.2.4", "between 17.3.0 and 17.3.1", "17.4.0", "17.5.0", "17.6.0", "17.6.1",
             ],
             engage.Where(g => g.Major == 17).Select(g => g.RangeText));
         Assert.Equal(["17.0.0", "between 17.1.0 and 17.1.2"], store.Groups(Products.Forms, "fresh").Where(g => g.Major == 17).Select(g => g.RangeText));
-        Assert.Equal(["17.0.0"], store.Groups(Products.Commerce, "fresh").Where(g => g.Major == 17).Select(g => g.RangeText));
+        Assert.Equal(["between 17.0.0 and 17.0.1"], store.Groups(Products.Commerce, "fresh").Where(g => g.Major == 17).Select(g => g.RangeText));
     }
 }
 

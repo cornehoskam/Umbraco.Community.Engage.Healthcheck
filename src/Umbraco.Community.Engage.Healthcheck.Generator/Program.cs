@@ -24,7 +24,7 @@ var variant = new Option<string>("--variant")
 variant.AcceptOnlyFromAmong(Variants.Fresh, Variants.Aligned, Variants.Complete);
 var from = new Option<string?>("--from") { Description = "The older Engage release to install first. Default for --variant aligned or complete: the catalog's alignFrom." };
 var catalogPath = new Option<string>("--catalog") { DefaultValueFactory = _ => "catalog/releases.json", Description = "The release catalog. Host paths in it resolve against the folder above the catalog folder." };
-var alignScripts = new Option<string?>("--align-scripts") { Description = "Folder with CompleteAlignSchema.sql and EnsureDataConsistency.sql, downloaded from the Engage schema alignment guide on docs.umbraco.com. A V13, V16, V17 or V18 subfolder is used first when it exists. Default: the ENGAGE_ALIGN_SCRIPTS environment variable." };
+var alignScripts = new Option<string?>("--align-scripts") { Description = "Folder with CompleteAlignSchema.sql and EnsureDataConsistency.sql, downloaded from the Engage schema alignment guide on docs.umbraco.com. A V13, V16, V17, V18 or V19 subfolder is used first when it exists. Default: the ENGAGE_ALIGN_SCRIPTS environment variable." };
 var verifyAligned = new Option<bool>("--verify") { Description = "With --variant aligned: after the snapshot, run CompleteAlignSchema.sql from --align-scripts on the same database and compare with the fresh manifest." };
 var nugetRoot = new Option<string>("--nuget")
 {
@@ -83,7 +83,7 @@ generate.SetAction(async (parse, ct) =>
 });
 
 var product = new Option<string?>("--product") { Description = "Only this product: Engage, Engage.Forms or Engage.Commerce." };
-var major = new Option<string?>("--major") { Description = "Only this major: V13, V16, V17 or V18." };
+var major = new Option<string?>("--major") { Description = "Only this major: V13, V16, V17, V18 or V19." };
 var force = new Option<bool>("--force") { Description = "Generate again even when the manifest exists." };
 var generateAll = new Command("generate-all", "Generate every catalog release that has no manifest yet, one at a time, and check each manifest's last step against the plan in the release's NuGet package.")
 {
